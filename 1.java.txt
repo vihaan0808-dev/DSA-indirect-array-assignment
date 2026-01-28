@@ -1,0 +1,79 @@
+1.java
+
+import java.util.*;
+
+class Product {
+    String category, name, seller;
+    double price, rating;
+
+    Product(String c, String n, String s, double p, double r) {
+        category = c;
+        name = n;
+        seller = s;
+        price = p;
+        rating = r;
+    }
+}
+
+class IndirectArray {
+    Integer[] indices;
+
+    IndirectArray(int size) {
+        indices = new Integer[size];
+        for (int i = 0; i < size; i++)
+            indices[i] = i;
+    }
+
+    void sortByCategory(Product[] p) {
+        Arrays.sort(indices, (a, b) ->
+            p[a].category.compareTo(p[b].category));
+    }
+
+    void sortByName(Product[] p) {
+        Arrays.sort(indices, (a, b) ->
+            p[a].name.compareTo(p[b].name));
+    }
+
+    void sortBySeller(Product[] p) {
+        Arrays.sort(indices, (a, b) ->
+            p[a].seller.compareTo(p[b].seller));
+    }
+
+    void sortByPrice(Product[] p) {
+        Arrays.sort(indices, (a, b) ->
+            Double.compare(p[a].price, p[b].price));
+    }
+
+    void sortByRating(Product[] p) {
+        Arrays.sort(indices, (a, b) ->
+            Double.compare(p[b].rating, p[a].rating));
+    }
+
+    void getProductAtIndex(int pos, Product[] p) {
+        int i = indices[pos];
+        System.out.println(
+            p[i].category + " | " +
+            p[i].name + " | " +
+            p[i].seller + " | " +
+            p[i].price + " | " +
+            p[i].rating);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Product[] p = {
+            new Product("Mobile","iPhone","Apple",800,4.5),
+            new Product("Laptop","ThinkPad","Lenovo",1200,4.7),
+            new Product("Mobile","Galaxy","Samsung",700,4.3),
+            new Product("Laptop","MacBook","Apple",1500,4.8)
+        };
+
+        IndirectArray ia = new IndirectArray(p.length);
+        ia.sortByPrice(p);
+
+        System.out.println("Sorted by Price:");
+        for (int i = 0; i < p.length; i++)
+            ia.getProductAtIndex(i, p);
+    }
+}

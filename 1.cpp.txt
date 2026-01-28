@@ -1,0 +1,84 @@
+1.cpp
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Product {
+public:
+    string category, name, seller;
+    float price, rating;
+};
+
+class IndirectArray {
+public:
+    vector<int> indices;
+
+    IndirectArray(int size) {
+        for (int i = 0; i < size; i++)
+            indices.push_back(i);
+    }
+
+    void sortByCategory(vector<Product>& p) {
+        sort(indices.begin(), indices.end(),
+            [&](int a, int b) {
+                return p[a].category < p[b].category;
+            });
+    }
+
+    void sortByName(vector<Product>& p) {
+        sort(indices.begin(), indices.end(),
+            [&](int a, int b) {
+                return p[a].name < p[b].name;
+            });
+    }
+
+    void sortBySeller(vector<Product>& p) {
+        sort(indices.begin(), indices.end(),
+            [&](int a, int b) {
+                return p[a].seller < p[b].seller;
+            });
+    }
+
+    void sortByPrice(vector<Product>& p) {
+        sort(indices.begin(), indices.end(),
+            [&](int a, int b) {
+                return p[a].price < p[b].price;
+            });
+    }
+
+    void sortByRating(vector<Product>& p) {
+        sort(indices.begin(), indices.end(),
+            [&](int a, int b) {
+                return p[a].rating > p[b].rating;
+            });
+    }
+
+    void getProductAtIndex(int pos, vector<Product>& p) {
+        int i = indices[pos];
+        cout << p[i].category << " | "
+             << p[i].name << " | "
+             << p[i].seller << " | "
+             << p[i].price << " | "
+             << p[i].rating << endl;
+    }
+};
+
+int main() {
+    vector<Product> p = {
+        {"Mobile","iPhone","Apple",800,4.5},
+        {"Laptop","ThinkPad","Lenovo",1200,4.7},
+        {"Mobile","Galaxy","Samsung",700,4.3},
+        {"Laptop","MacBook","Apple",1500,4.8}
+    };
+
+    IndirectArray ia(p.size());
+    ia.sortByRating(p);
+
+    cout << "Sorted by Rating:\n";
+    for (int i = 0; i < p.size(); i++)
+        ia.getProductAtIndex(i, p);
+
+    return 0;
+}

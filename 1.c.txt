@@ -1,0 +1,108 @@
+1.c
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 50
+
+// Product ADT
+typedef struct {
+    char category[MAX];
+    char name[MAX];
+    char seller[MAX];
+    float price;
+    float rating;
+} Product;
+
+// IndirectArray ADT
+typedef struct {
+    int indices[MAX];
+    int size;
+} IndirectArray;
+
+// Create IndirectArray
+void createIndirectArray(IndirectArray* ia, int size) {
+    ia->size = size;
+    for (int i = 0; i < size; i++)
+        ia->indices[i] = i;
+}
+
+// Swap helper
+void swap(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// Sort by Category
+void sortByCategory(IndirectArray* ia, Product p[]) {
+    for (int i = 0; i < ia->size - 1; i++)
+        for (int j = i + 1; j < ia->size; j++)
+            if (strcmp(p[ia->indices[i]].category,
+                       p[ia->indices[j]].category) > 0)
+                swap(&ia->indices[i], &ia->indices[j]);
+}
+
+// Sort by Name
+void sortByName(IndirectArray* ia, Product p[]) {
+    for (int i = 0; i < ia->size - 1; i++)
+        for (int j = i + 1; j < ia->size; j++)
+            if (strcmp(p[ia->indices[i]].name,
+                       p[ia->indices[j]].name) > 0)
+                swap(&ia->indices[i], &ia->indices[j]);
+}
+
+// Sort by Seller
+void sortBySeller(IndirectArray* ia, Product p[]) {
+    for (int i = 0; i < ia->size - 1; i++)
+        for (int j = i + 1; j < ia->size; j++)
+            if (strcmp(p[ia->indices[i]].seller,
+                       p[ia->indices[j]].seller) > 0)
+                swap(&ia->indices[i], &ia->indices[j]);
+}
+
+// Sort by Price (Ascending)
+void sortByPrice(IndirectArray* ia, Product p[]) {
+    for (int i = 0; i < ia->size - 1; i++)
+        for (int j = i + 1; j < ia->size; j++)
+            if (p[ia->indices[i]].price >
+                p[ia->indices[j]].price)
+                swap(&ia->indices[i], &ia->indices[j]);
+}
+
+// Sort by Rating (Descending)
+void sortByRating(IndirectArray* ia, Product p[]) {
+    for (int i = 0; i < ia->size - 1; i++)
+        for (int j = i + 1; j < ia->size; j++)
+            if (p[ia->indices[i]].rating <
+                p[ia->indices[j]].rating)
+                swap(&ia->indices[i], &ia->indices[j]);
+}
+
+// Access product
+void getProductAtIndex(int pos, IndirectArray ia, Product p[]) {
+    int i = ia.indices[pos];
+    printf("%s | %s | %s | %.2f | %.1f\n",
+           p[i].category, p[i].name, p[i].seller,
+           p[i].price, p[i].rating);
+}
+
+// Testing
+int main() {
+    Product p[4] = {
+        {"Mobile","iPhone","Apple",800,4.5},
+        {"Laptop","ThinkPad","Lenovo",1200,4.7},
+        {"Mobile","Galaxy","Samsung",700,4.3},
+        {"Laptop","MacBook","Apple",1500,4.8}
+    };
+
+    IndirectArray ia;
+    createIndirectArray(&ia, 4);
+
+    sortByPrice(&ia, p);
+    printf("Sorted by Price:\n");
+    for (int i = 0; i < ia.size; i++)
+        getProductAtIndex(i, ia, p);
+
+    return 0;
+}
